@@ -1,0 +1,214 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin: 0 0 8px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+button:hover { background: #45a049; }
+
+input[type="file"] {
+  border: none;
+  padding: 5px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  min-width: 500px;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+h2, h3 { text-align: center; color: #333; margin-bottom: 15px; }
+
+img.bukti {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.error { color: red; font-size: 14px; text-align: center; }
+/* Biar tabel bisa di scroll di HP */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+/* Biar kolom nggak kepotong aneh */
+th, td {
+  white-space: nowrap; /* teks nggak turun baris */
+  min-width: 90px; /* kasih lebar minimal tiap kolom */
+}
+
+/* Kolom nama dibikin agak lebar */
+th:nth-child(2), td:nth-child(2) {
+  min-width: 140px;
+  white-space: normal; /* nama boleh turun baris */
+  text-align: left;
+}/* ANTI OFFSIDE FINAL */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto; /* ini kunci scroll horizontal */
+  -webkit-overflow-scrolling: touch; /* biar scroll di iphone halus */
+  margin-top: 10px;
+}
+
+.table-wrapper table {
+  width: auto; /* jangan 100% */
+  min-width: 650px; /* paksa tabel lebih lebar dari container */
+  border-collapse: collapse;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+  white-space: nowrap; /* biar nggak turun baris */
+}
+
+.table-wrapper th:nth-child(2),
+.table-wrapper td:nth-child(2) {
+  min-width: 130px;
+  white-space: normal; /* kolom nama boleh turun */
+  text-align: left;
+}
+
+img.bukti {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+}.container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden; /* INI KUNCINYA BIAR NGGAK JEBOL */
+}
+
+/* FIX TABEL SCROLL */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto; /* scroll horizontal */
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper table {
+  width: 100%;
+  min-width: 700px; /* dipaksa 700px biar pasti scroll */
+  border-collapse: collapse;
+}
+
+.table-wrapper th, .table-wrapper td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}/* FIX ANTI JEBOL FINAL */
+.container {
+  overflow: hidden !important;
+}
+
+.table-wrapper {
+  width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper table {
+  min-width: 700px !important; /* kunci biar lebar */
+  width: auto;
+  border-collapse: collapse;
+}
+
+.table-wrapper th, 
+.table-wrapper td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.table-wrapper th:nth-child(2), 
+.table-wrapper td:nth-child(2) {
+  min-width: 130px;
+  white-space: normal;
+  text-align: left;
+}
+
+img.bukti { width: 35px; height: 35px; border-radius: 4px; }
+/* ANTI JEBOL KHUS ACODE */
+body { overflow-x: hidden; }
+
+.container {
+  overflow: hidden !important;
+  max-width: 95vw; /* biar ngikutin layar HP */
+}
+
+.table-wrapper {
+  width: 100% !important;
+  overflow-x: scroll !important; /* scroll dipaksa */
+  display: block;
+}
+
+.table-wrapper table {
+  min-width: 720px !important; /* 7 kolom x 100px */
+  width: auto !important;
+}

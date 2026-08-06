@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Presensi Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Sistem Presensi Online</h2>
+
+    <!-- LOGIN -->
+    <div id="loginPage" class="page active">
+      <h3>Login Presensi</h3>
+      <input type="text" id="username" placeholder="Username" required autocomplete="username">
+      <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+      <select id="role">
+        <option value="murid">Murid</option>
+        <option value="guru">Guru</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button onclick="login()">Masuk</button>
+      <p id="loginError" class="error"></p>
+    </div>
+
+    <!-- FORM PRESENSI MURID -->
+    <div id="presensiPage" class="page">
+      <h3>Form Presensi</h3>
+      <p><b>Nama:</b> <span id="namaMurid"></span></p>
+      
+      <label for="kelas">Kelas</label>
+      <input type="text" id="kelas" placeholder="Contoh: TJKT 3" required>
+
+      <label for="statusPresensi">Status:</label>
+      <select id="statusPresensi" onchange="toggleUpload()">
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+        <option value="Izin">Izin</option>
+        <option value="Sakit">Sakit</option>
+      </select>
+
+      <div id="uploadFoto" style="display:none;">
+        <label for="fotoSelfie">Upload Foto Selfie:</label>
+        <input type="file" id="fotoSelfie" accept="image/*" capture="user">
+      </div>
+
+      <div id="uploadSurat" style="display:none;">
+        <label for="suratDokter">Upload Surat Dokter:</label>
+        <input type="file" id="suratDokter" accept="image/*">
+      </div>
+
+      <button onclick="absen()">Kirim Presensi</button>
+      <button type="button" onclick="logout()">Keluar</button>
+    </div>
+
+    <!-- LAPORAN GURU/ADMIN -->
+    <div id="laporanPage" class="page">
+  <h3>Laporan Kehadiran</h3>
+  <div class="table-wrapper"> 
+    <table id="tabelLaporan">
+      <thead>
+        <tr>
+          <th>No</th><th>Nama</th><th>Kelas</th><th>Status</th>
+          <th>Tanggal</th><th>Jam</th><th>Bukti</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <button onclick="logout()">Keluar</button>
+</div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
